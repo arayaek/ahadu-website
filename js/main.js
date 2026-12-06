@@ -28,40 +28,25 @@
     }, { passive: true });
   }
 
-  // Contact form: send via FormSubmit's AJAX endpoint without leaving the page
+  // Contact form: plain POST to FormSubmit, which redirects back here with ?sent=1
   var form = document.querySelector('.contact-form');
   if (form) {
     var status = form.querySelector('.form-status');
-    form.addEventListener('submit', function (e) {
-      if (!window.fetch || !window.FormData) return; // old browsers: normal form post
-      e.preventDefault();
-      var button = form.querySelector('button');
-      button.disabled = true;
+    var subject = form.querySelector('[name="subject"]');
+    var hiddenSubject = form.querySelector('[name="_subject"]');
+    form.addEventListener('submit', function () {
+      // Use the visitor's subject line in the email when they typed one
+      if (subject && hiddenSubject && subject.value.trim()) {
+        hiddenSubject.value = subject.value.trim() + ' (ahaduconsulting.com)';
+      }
+      form.querySelector('button').disabled = true;
       status.className = 'form-status';
       status.textContent = 'Sending…';
-      var data = new FormData(form);
-      // Use the visitor's subject line in the email when they typed one
-      var subj = form.querySelector('[name="subject"]').value.trim();
-      if (subj) data.set('_subject', subj + ' (ahaduconsulting.com)');
-      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' }
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Request failed');
-        return res.json();
-      }).then(function (json) {
-        if (json && String(json.success) === 'false') throw new Error(json.message || 'Failed');
-        form.reset();
-        status.className = 'form-status ok';
-        status.textContent = 'Thank you! Your message has been sent.';
-      }).catch(function () {
-        status.className = 'form-status err';
-        status.innerHTML = 'Sorry, something went wrong. Please email us at ' +
-          '<a href="mailto:araya.kebede@ahaduconsulting.com">araya.kebede@ahaduconsulting.com</a>.';
-      }).then(function () {
-        button.disabled = false;
-      });
     });
+    if (/[?&]sent=1/.test(location.search)) {
+      status.className = 'form-status ok';
+      status.textContent = 'Thank you! Your message has been sent.';
+      if (history.replaceState) history.replaceState(null, '', location.pathname + '#contact');
+    }
   }
 })();
