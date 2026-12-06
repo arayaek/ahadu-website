@@ -28,30 +28,30 @@
     }, { passive: true });
   }
 
-  // Contact form: send to Formspree without leaving the page
+  // Contact form: send via FormSubmit's AJAX endpoint without leaving the page
   var form = document.querySelector('.contact-form');
   if (form) {
     var status = form.querySelector('.form-status');
     form.addEventListener('submit', function (e) {
-      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-        e.preventDefault();
-        status.className = 'form-status err';
-        status.innerHTML = 'The contact form is not set up yet. Please email ' +
-          '<a href="mailto:araya.kebede@ahaduconsulting.com">araya.kebede@ahaduconsulting.com</a>.';
-        return;
-      }
-      if (!window.fetch) return; // old browsers: normal form post
+      if (!window.fetch || !window.FormData) return; // old browsers: normal form post
       e.preventDefault();
       var button = form.querySelector('button');
       button.disabled = true;
       status.className = 'form-status';
       status.textContent = 'Sending…';
-      fetch(form.action, {
+      var data = new FormData(form);
+      // Use the visitor's subject line in the email when they typed one
+      var subj = form.querySelector('[name="subject"]').value.trim();
+      if (subj) data.set('_subject', subj + ' (ahaduconsulting.com)');
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
         method: 'POST',
-        body: new FormData(form),
+        body: data,
         headers: { Accept: 'application/json' }
       }).then(function (res) {
         if (!res.ok) throw new Error('Request failed');
+        return res.json();
+      }).then(function (json) {
+        if (json && String(json.success) === 'false') throw new Error(json.message || 'Failed');
         form.reset();
         status.className = 'form-status ok';
         status.textContent = 'Thank you! Your message has been sent.';

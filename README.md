@@ -14,19 +14,15 @@ To preview locally, just open `index.html` in a browser.
 
 ---
 
-## 1. Set up the contact form (Formspree)
+## 1. Contact form (FormSubmit)
 
-The old WPForms form does not work on static hosting, so the form now posts to [Formspree](https://formspree.io).
+The old WPForms form does not work on static hosting, so the form now posts to [FormSubmit](https://formsubmit.co), a free service that needs no account. Messages go to **araya.kebede@gmail.com**, and replying to one replies to the visitor.
 
-1. Sign up at https://formspree.io using **araya.kebede@ahaduconsulting.com** (submissions are emailed to the account's address, or to whatever address you set on the form).
-2. Create a new form. Formspree gives you an endpoint like `https://formspree.io/f/abcdwxyz`.
-3. Open `index.html`, find `YOUR_FORM_ID` and replace it with your ID (the `abcdwxyz` part):
-   ```html
-   <form class="contact-form" action="https://formspree.io/f/abcdwxyz" method="POST">
-   ```
-4. Commit and push. Send yourself a test message from the live site. The first submission may ask you to confirm the form by email.
+- **One-time activation:** the first time the form is submitted, FormSubmit emails araya.kebede@gmail.com an activation link. Click it, then send another test message. Nothing is delivered until this is done.
+- **Change the recipient:** edit the address in the form's `action` URL in `index.html` (`https://formsubmit.co/<address>`). The new address gets its own activation email.
+- **Hide the address (optional):** after activation, FormSubmit's email includes a random string. Put it in place of the email address in the `action` URL so the address isn't visible in the page source.
 
-Until the ID is filled in, the form shows a message pointing visitors to the email address, and the page always shows a `mailto:` link as a fallback.
+The page always shows a `mailto:` link as a fallback.
 
 ---
 
@@ -126,7 +122,7 @@ GitHub Pages republishes automatically within a minute or two.
 
 ### Notes
 
-- Text is copied verbatim from the live site, including its existing wording (for example "Extenive expertise", "our cervices", "non-for-profit"). Fix these in `index.html` whenever you like.
+- Text is copied verbatim from the live site, including its existing wording (for example "Extenive expertise", "non-for-profit"). Fix these in `index.html` whenever you like.
 - Large photos were converted to WebP and resized for faster loading. Logo, favicon and icons are the original SVG/PNG files.
 - The Roboto font loads from Google Fonts. The site still works with a system font if that is ever unavailable.
 - GitHub docs: [custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) · [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)

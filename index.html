@@ -198,14 +198,15 @@
 
     <div class="get-in-touch">
       <h2 class="section-title left">Get in Touch Now</h2>
-      <p>If you want to learn more about our cervices, please call or drop us a message.</p>
+      <p>If you want to learn more about our services, please call or drop us a message.</p>
 
       <!--
-        FORMSPREE SETUP: replace YOUR_FORM_ID below with the ID of the form you
-        create at https://formspree.io (set its notification email to
-        araya.kebede@ahaduconsulting.com). Example: https://formspree.io/f/xyzabcd
+        CONTACT FORM: submissions are sent by FormSubmit (https://formsubmit.co)
+        to araya.kebede@gmail.com. To change the recipient, edit the address in
+        the action URL below (the new address must confirm FormSubmit's
+        one-time activation email).
       -->
-      <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form class="contact-form" action="https://formsubmit.co/araya.kebede@gmail.com" method="POST">
         <label for="cf-email">Email <span aria-hidden="true">*</span></label>
         <input id="cf-email" type="email" name="email" placeholder="Email" required autocomplete="email">
 
@@ -215,8 +216,12 @@
         <label for="cf-message">Comment or Message</label>
         <textarea id="cf-message" name="message" rows="6" placeholder="Comment or Message"></textarea>
 
-        <!-- Honeypot field to reduce spam (Formspree ignores submissions that fill it) -->
-        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_subject" value="New message from ahaduconsulting.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://ahaduconsulting.com/#contact">
+        <!-- Honeypot field to reduce spam (FormSubmit ignores submissions that fill it) -->
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
 
         <button type="submit" class="btn btn-block">SUBMIT</button>
         <p class="form-status" role="status" aria-live="polite"></p>
