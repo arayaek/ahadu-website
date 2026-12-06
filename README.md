@@ -8,7 +8,6 @@ css/style.css       all styles
 js/main.js          mobile menu, contact form sending, scroll-to-top, footer year
 images/             every image the site uses (nothing links to the old host)
 images/icons/       section icons
-CNAME               tells GitHub Pages to serve the site at ahaduconsulting.com
 ```
 
 To preview locally, just open `index.html` in a browser.
@@ -32,6 +31,8 @@ Until the ID is filled in, the form shows a message pointing visitors to the ema
 ---
 
 ## 2. Publish on GitHub Pages
+
+> **Preview first:** the `CNAME` file is removed for now so the site can be reviewed at https://arayaek.github.io/ahadu-website/. Leave **Custom domain** empty until launch. At launch, add a file named `CNAME` containing `ahaduconsulting.com` (or type it in Settings → Pages → Custom domain), then do the DNS changes below.
 
 1. Create a new repository on GitHub (for example `ahadu-website`). It can be public, or private if your GitHub plan supports Pages for private repos.
 2. Push this folder to it (see the commands at the end of this file).
