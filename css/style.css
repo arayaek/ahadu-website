@@ -238,7 +238,7 @@ h3 { color: var(--navy); font-size: 22px; font-weight: 500; }
 .about-item p { font-size: 15px; max-width: 300px; margin: 0 auto; }
 
 /* Social Responsibility */
-.social { background: var(--light); }
+.social { background: #eef5ec; border-top: 1px solid #dde9d9; border-bottom: 1px solid #dde9d9; }
 .social-inner { display: grid; grid-template-columns: 1fr 1.6fr; gap: 60px; }
 .social-inner p { font-size: 15px; max-width: 360px; }
 
